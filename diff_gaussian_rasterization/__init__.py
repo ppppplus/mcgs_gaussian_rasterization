@@ -95,15 +95,14 @@ class _RasterizeGaussians(torch.autograd.Function):
                 raise ex
         else:
             num_rendered, color, depth, alpha, semantic_feature, radii, geomBuffer, binningBuffer, imgBuffer = _C.rasterize_gaussians(*args)
-
         # Keep relevant tensors for backward
         ctx.raster_settings = raster_settings
         ctx.num_rendered = num_rendered
-        ctx.save_for_backward(colors_precomp, semantic_feature_precomp, means3D, scales, rotations, cov3Ds_precomp, radii, sh, geomBuffer, binningBuffer, imgBuffer)
-        return color, semantic_feature, radii
+        ctx.save_for_backward(colors_precomp, semantic_feature_precomp, means3D, scales, rotations, cov3Ds_precomp, radii, sh, geomBuffer, binningBuffer, imgBuffer, alpha)
+        return color, semantic_feature, radii, depth, alpha
 
     @staticmethod
-    def backward(ctx, grad_out_color, grad_out_radii, grad_out_depth, grad_out_alpha, grad_out_semantic_feature, _):
+    def backward(ctx, grad_out_color, grad_out_semantic_feature, grad_out_radii, grad_out_depth, grad_out_alpha):
 
         # Restore necessary values from context
         num_rendered = ctx.num_rendered
