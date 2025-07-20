@@ -179,7 +179,8 @@ RasterizeGaussiansBackwardCUDA(
 	torch::Tensor dL_dmeans2D = torch::zeros({P, 3}, means3D.options());
 	torch::Tensor dL_dcolors = torch::zeros({P, NUM_CHANNELS}, means3D.options());
 	torch::Tensor dL_ddepths = torch::zeros({P, 1}, means3D.options());
-	torch::Tensor dL_dsemantic_feature = torch::zeros({P, semantic_feature.size(1), NUM_SEMANTIC_CHANNELS}, means3D.options());
+	torch::Tensor dL_dsemantic_feature = torch::zeros({P, NUM_SEMANTIC_CHANNELS}, means3D.options());
+	// torch::Tensor dL_dsemantic_feature = torch::zeros({P, NUM_SEMANTIC_CHANNELS}, means3D.options());
 	// if (include_feature)
 	// {
 	// 	dL_dsemantic_feature = torch::zeros({P, NUM_SEMANTIC_CHANNELS}, means3D.options());

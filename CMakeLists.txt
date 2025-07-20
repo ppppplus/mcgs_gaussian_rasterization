@@ -18,6 +18,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CUDA_STANDARD 17)
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}")
+# set(CMAKE_CUDA_FLAGS "${CMAKE_CUDA_FLAGS} -DTORCH_USE_CUDA_DSA")
 
 add_library(CudaRasterizer
 	cuda_rasterizer/backward.h
